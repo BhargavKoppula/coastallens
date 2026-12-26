@@ -16,10 +16,10 @@ IBTRACS_URL = (
     "ibtracs/v04r01/access/csv/ibtracs.NI.list.v04r01.csv"
 )
 OISST_ERDDAP = "https://upwell.pfeg.noaa.gov/erddap/griddap/ncdcOisst21Agg.nc"
-TIMEOUT_SECONDS = 45
+TIMEOUT_SECONDS = 30
 CONNECT_TIMEOUT_SECONDS = 10
 MAX_RESPONSE_BYTES = 5_000_000
-MAX_ATTEMPTS = 3
+MAX_ATTEMPTS = 2
 
 
 class DataSourceError(RuntimeError):
@@ -63,9 +63,9 @@ def load_oisst_point_series(
         raise ValueError("start must not be after end.")
     center_lat, center_lon = oisst_grid_cell(latitude, longitude)
     # A nominally nearest coastal cell can be land-masked in OISST. Retrieve a
-    # small 5x5 neighbourhood and select the nearest cell with real SST values.
-    lat_min, lat_max = max(-89.875, center_lat - 0.5), min(89.875, center_lat + 0.5)
-    lon_min, lon_max = max(0.125, center_lon - 0.5), min(359.875, center_lon + 0.5)
+    # small 3x3 neighbourhood and select the nearest cell with real SST values.
+    lat_min, lat_max = max(-89.875, center_lat - 0.25), min(89.875, center_lat + 0.25)
+    lon_min, lon_max = max(0.125, center_lon - 0.25), min(359.875, center_lon + 0.25)
     constraints = (
         f"[({start.isoformat()}T00:00:00Z):1:({end.isoformat()}T23:59:59Z)]"
         f"[(0)][({lat_min:.3f}):1:({lat_max:.3f})][({lon_min:.3f}):1:({lon_max:.3f})]"

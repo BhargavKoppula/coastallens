@@ -51,7 +51,7 @@ def test_oisst_request_builds_bounded_query_and_normalizes(monkeypatch):
     frame = noaa.load_oisst_point_series(17.6868, 83.2185, date(2020, 1, 1), date(2020, 1, 3))
     assert "2020-01-01T00:00:00Z" in captured["url"]
     assert "2020-01-03T23:59:59Z" in captured["url"]
-    assert "[(0)][(17.125):1:(18.125)][(82.625):1:(83.625)]" in captured["url"]
+    assert "[(0)][(17.375):1:(17.875)][(82.875):1:(83.375)]" in captured["url"]
     assert frame.loc[0, "sst_c"] == 27.2
     assert frame.loc[0, "source"] == "NOAA NCEI OISST v2.1"
     assert "&err" not in captured["url"]

@@ -43,7 +43,7 @@ with st.sidebar:
     location = st.selectbox("Coastal reference location", LOCATIONS,
                             format_func=lambda x: f"{x.name} · {x.region}")
     today = date.today()
-    default_start = max(date(1981, 9, 1), today - timedelta(days=365 * 5))
+    default_start = max(date(1981, 9, 1), today - timedelta(days=365))
     date_range = st.date_input("SST date range (daily)",
                                value=(default_start, today - timedelta(days=21)),
                                min_value=date(1981, 9, 1), max_value=today)

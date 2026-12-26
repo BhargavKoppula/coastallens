@@ -22,6 +22,7 @@
 
 - **Missing dependency:** confirm `requirements.txt` is committed and includes `-e .[dev]`. The dependency list includes Streamlit, Xarray, NetCDF4, SciPy, and data libraries.
 - **NOAA timeout or service error:** the app uses bounded retries and Streamlit caching. Check NOAA service availability and the error text. A response with rows but no valid SST is a data issue, not a successful scientific extraction.
+- The app defaults to a one-year SST interval to keep its initial request bounded. Longer user-selected intervals can take longer at the upstream NOAA service.
 - **Stale app code:** verify the deployed branch and commit, then restart/redeploy. Community Cloud detects updates to the selected branch and rebuilds.
 - **Memory:** retrieval is constrained to a small time and location subset. Do not download global OISST files for point exploration.
 
